@@ -1,0 +1,478 @@
+/* pages/index/index.wxss */
+
+/* ===== 基础 ===== */
+.page {
+  min-height: 100vh;
+  background-color: #F5F7FA;
+  padding-bottom: 60rpx;
+}
+
+.loading-wrap {
+  padding-top: 200rpx;
+  text-align: center;
+  color: #999;
+  font-size: 30rpx;
+}
+
+/* ===== 顶部欢迎区 ===== */
+.welcome-bar {
+  background: linear-gradient(135deg, #4A90E2, #2F7ED8);
+  padding: 36rpx 30rpx 60rpx;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.welcome-hello {
+  font-size: 38rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.welcome-role-badge {
+  display: inline-block;
+  font-size: 24rpx;
+  padding: 4rpx 18rpx;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.4);
+}
+
+.welcome-alert {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background-color: #FF4D4F;
+  padding: 12rpx 20rpx;
+  border-radius: 30rpx;
+}
+
+.alert-icon {
+  font-size: 28rpx;
+}
+
+.alert-num {
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+/* ===== section header ===== */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30rpx;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-action {
+  font-size: 28rpx;
+  color: #4A90E2;
+}
+
+/* ===== 统计条（社区端） ===== */
+.stats-bar {
+  margin: -40rpx 30rpx 24rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx 20rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.stat-num.online-num {
+  color: #52C41A;
+}
+
+.stat-num.offline-num {
+  color: #999;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background-color: #F0F0F0;
+}
+
+/* ===== 设备卡片网格（社区端） ===== */
+.device-grid {
+  padding: 0 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.device-card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  border-left: 8rpx solid #52C41A;
+}
+
+.device-card.offline {
+  border-left-color: #999;
+  opacity: 0.75;
+}
+
+.device-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.elder-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.online-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+}
+
+.online-dot.dot-online {
+  background-color: #52C41A;
+  box-shadow: 0 0 8rpx rgba(82, 196, 26, 0.6);
+}
+
+.online-dot.dot-offline {
+  background-color: #CCC;
+}
+
+.status-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.device-info {
+  margin-bottom: 20rpx;
+}
+
+.device-name {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 6rpx;
+}
+
+.device-loc {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.device-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alarm-badge {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background-color: #FFF2F0;
+  padding: 8rpx 18rpx;
+  border-radius: 24rpx;
+}
+
+.badge-num {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #FF4D4F;
+}
+
+.badge-text {
+  font-size: 24rpx;
+  color: #FF4D4F;
+}
+
+.safe-tag {
+  font-size: 26rpx;
+  color: #52C41A;
+}
+
+.mini-contact-btn {
+  font-size: 24rpx;
+  color: #4A90E2;
+  background-color: #F0F7FF;
+  padding: 6rpx 18rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #91CAFF;
+  flex-shrink: 0;
+}
+
+.card-arrow {
+  font-size: 40rpx;
+  color: #CCC;
+}
+
+/* ===== 子女端单设备大卡片 ===== */
+.device-single {
+  margin: 0 30rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.single-banner {
+  padding: 16rpx 30rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.banner-online {
+  background-color: #F6FFED;
+}
+
+.banner-offline {
+  background-color: #F5F5F5;
+}
+
+.banner-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+}
+
+.banner-online .banner-dot {
+  background-color: #52C41A;
+  box-shadow: 0 0 8rpx rgba(82, 196, 26, 0.6);
+}
+
+.banner-offline .banner-dot {
+  background-color: #999;
+}
+
+.banner-online .banner-text {
+  color: #389E0D;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.banner-offline .banner-text {
+  color: #999;
+  font-size: 26rpx;
+}
+
+.single-body {
+  padding: 30rpx;
+}
+
+.elder-big-name {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.device-name-sub {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 6rpx;
+}
+
+.device-loc-sub {
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.alarm-banner {
+  display: flex;
+  align-items: center;
+  background-color: #FFF2F0;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  border: 1rpx solid #FFCCC7;
+}
+
+.alarm-banner-icon {
+  font-size: 32rpx;
+  margin-right: 14rpx;
+}
+
+.alarm-banner-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #CF1322;
+}
+
+.alarm-banner-arrow {
+  font-size: 40rpx;
+  color: #FF4D4F;
+}
+
+/* 远程功能按钮组 */
+.remote-actions {
+  display: flex;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.remote-btn {
+  flex: 1;
+  padding: 28rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+  border-right: 1rpx solid #F0F0F0;
+}
+
+.remote-btn:last-child {
+  border-right: none;
+}
+
+.remote-icon {
+  font-size: 40rpx;
+}
+
+.remote-label {
+  font-size: 26rpx;
+  color: #555;
+}
+
+/* ===== 通用卡片 & 快捷功能 ===== */
+.card {
+  margin: 24rpx 30rpx 0;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.tip-card {
+  text-align: center;
+  padding: 60rpx 30rpx;
+  margin-top: 120rpx;
+}
+
+.tip-emoji {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.tip-text {
+  font-size: 32rpx;
+  color: #888;
+  margin-bottom: 30rpx;
+}
+
+.btn-primary {
+  width: 400rpx !important;
+  height: 88rpx;
+  line-height: 88rpx;
+  background-color: #4A90E2 !important;
+  color: #fff !important;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+  padding: 0;
+  margin: 0;
+}
+
+/* 功能入口区 */
+.func-card {
+  padding-bottom: 30rpx;
+}
+
+.func-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+.func-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+  position: relative;
+}
+
+.func-icon {
+  width: 100rpx;
+  height: 100rpx;
+  line-height: 100rpx;
+  font-size: 56rpx;
+  text-align: center;
+  border-radius: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.func-icon.alarm {
+  background-color: #FFF2E8;
+}
+
+.func-icon.remind {
+  background-color: #E8F4FF;
+}
+
+.func-icon.contacts {
+  background-color: #F6FFED;
+}
+
+.func-label {
+  font-size: 28rpx;
+  color: #555;
+}
+
+.func-badge {
+  position: absolute;
+  top: 10rpx;
+  right: 30rpx;
+  min-width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  padding: 0 10rpx;
+  background-color: #FF4D4F;
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: bold;
+  border-radius: 18rpx;
+  text-align: center;
+}
+
+.btn-link {
+  background: transparent;
+  color: #999;
+  font-size: 30rpx;
+  width: 80%;
+  margin: 30rpx auto;
+  text-align: center;
+  border: none;
+}

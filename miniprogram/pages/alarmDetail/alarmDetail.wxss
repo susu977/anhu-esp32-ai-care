@@ -1,0 +1,305 @@
+/* pages/alarmDetail/alarmDetail.wxss */
+
+/* ===== 基础 ===== */
+.page {
+  min-height: 100vh;
+  background-color: #F5F7FA;
+  padding-bottom: 180rpx;   /* 给底部操作栏留空间 */
+}
+
+.loading {
+  padding-top: 300rpx;
+  text-align: center;
+  color: #999;
+  font-size: 30rpx;
+}
+
+/* ===== 顶部横幅 ===== */
+.banner {
+  padding: 48rpx 30rpx 40rpx;
+  color: #fff;
+  position: relative;
+}
+
+.banner-danger { background: linear-gradient(135deg, #FF4D4F, #CF1322); }
+.banner-warn   { background: linear-gradient(135deg, #FAAD14, #D48806); }
+.banner-safe   { background: linear-gradient(135deg, #52C41A, #389E0D); }
+
+.banner-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.banner-type {
+  font-size: 44rpx;
+  font-weight: bold;
+}
+
+.banner-level {
+  font-size: 26rpx;
+  padding: 6rpx 20rpx;
+  border-radius: 30rpx;
+  background-color: rgba(255, 255, 255, 0.25);
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.banner-time {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.banner-handled-tag {
+  position: absolute;
+  top: 30rpx;
+  right: 30rpx;
+  font-size: 24rpx;
+  padding: 4rpx 16rpx;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 20rpx;
+}
+
+/* ===== 通用卡片 ===== */
+.card {
+  margin: 24rpx 20rpx 0;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  border-left: 6rpx solid #4A90E2;
+  padding-left: 16rpx;
+}
+
+/* ===== 事件信息 ===== */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14rpx;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.location-link {
+  color: #4A90E2;
+  max-width: 60%;
+  text-align: right;
+}
+
+.level-badge {
+  font-size: 24rpx;
+  padding: 4rpx 18rpx;
+  border-radius: 20rpx;
+  color: #fff;
+}
+.level-badge.level-high  { background-color: #FF4D4F; }
+.level-badge.level-mid   { background-color: #FAAD14; }
+.level-badge.level-low   { background-color: #52C41A; }
+
+.desc-box {
+  background-color: #F6F8FB;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #444;
+  line-height: 1.6;
+  margin-bottom: 20rpx;
+}
+
+/* ===== 联动进度 ===== */
+.linkage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.linkage-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 20rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.linkage-item.done {
+  background-color: #F6FFED;
+  color: #389E0D;
+}
+
+.linkage-item.pending {
+  background-color: #FFF7E6;
+  color: #AD6800;
+}
+
+.linkage-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+}
+
+.linkage-label {
+  flex: 1;
+}
+
+/* ===== 应急建议 ===== */
+.suggestion-card {
+  border-left: 6rpx solid #FF4D4F;
+}
+
+.suggestion-text {
+  font-size: 28rpx;
+  color: #444;
+  line-height: 1.8;
+  white-space: pre-line;
+  background-color: #FFF2F0;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+/* ===== 紧急联系人 ===== */
+.contacts-empty-tip {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 20rpx 24rpx;
+  background-color: #FFF7E6;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #FFD591;
+}
+
+.empty-tip-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.empty-tip-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #AD6800;
+}
+
+.empty-tip-btn {
+  font-size: 26rpx;
+  color: #4A90E2;
+  padding: 6rpx 16rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  border: 1rpx solid #4A90E2;
+  flex-shrink: 0;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background-color: #F0F5FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  margin-right: 20rpx;
+}
+
+.contact-icon.icon-emergency {
+  background-color: #FFF2F0;
+}
+
+.contact-info {
+  flex: 1;
+}
+
+.contact-name {
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.contact-phone {
+  font-size: 26rpx;
+  color: #888;
+}
+
+.contact-arrow {
+  font-size: 40rpx;
+  color: #CCC;
+}
+
+/* ===== 底部操作栏 ===== */
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));
+  background-color: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  gap: 20rpx;
+  z-index: 999;
+}
+
+.btn-primary {
+  flex: 1;
+  background-color: #4A90E2 !important;
+  color: #fff !important;
+  font-size: 32rpx;
+  border-radius: 50rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0;
+  margin: 0;
+}
+
+.btn-secondary {
+  flex: 1;
+  background-color: #FF4D4F !important;
+  color: #fff !important;
+  font-size: 32rpx;
+  border-radius: 50rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  padding: 0;
+  margin: 0;
+}
+
+.handled-footer {
+  flex: 1;
+  text-align: center;
+  font-size: 30rpx;
+  color: #52C41A;
+  line-height: 88rpx;
+}

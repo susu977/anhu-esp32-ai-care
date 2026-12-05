@@ -1,0 +1,26 @@
+#pragma once
+// Local MinGW 6 has no std::mutex. Use a real Windows lock for host tests.
+#if defined(__MINGW32__) && __GNUC__ < 7
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+namespace std {
+class mutex {
+    CRITICAL_SECTION section_;
+public:
+    mutex() { InitializeCriticalSection(&section_); }
+    ~mutex() { DeleteCriticalSection(&section_); }
+    void lock() { EnterCriticalSection(&section_); }
+    void unlock() { LeaveCriticalSection(&section_); }
+};
+template<class T> class lock_guard {
+    T& mutex_;
+public:
+    explicit lock_guard(T& value) : mutex_(value) { mutex_.lock(); }
+    ~lock_guard() { mutex_.unlock(); }
+};
+}
+#else
+#include_next <mutex>
+#endif

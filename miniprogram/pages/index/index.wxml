@@ -1,0 +1,178 @@
+<!-- pages/index/index.wxml -->
+<view class="page">
+
+  <!-- ============ 顶部欢迎区 ============ -->
+  <view class="welcome-bar">
+    <view class="welcome-left">
+      <view class="welcome-hello">你好，{{username}}</view>
+      <view class="welcome-role-badge">{{roleLabel}}</view>
+      <view>{{messageStatus}}</view>
+    </view>
+    <view wx:if="{{unhandledTotal > 0}}" class="welcome-alert" bindtap="goAlarmList">
+      <view class="alert-icon">⚠️</view>
+      <view class="alert-num">{{unhandledTotal}} 条未处理告警</view>
+    </view>
+  </view>
+
+  <!-- ============ Loading ============ -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- ============ 设备区 ============ -->
+  <block wx:else>
+
+    <!-- 未绑定设备（两端都适用） -->
+    <block wx:if="{{deviceList.length === 0}}">
+      <view class="card tip-card">
+        <view class="tip-emoji">📱</view>
+        <view class="tip-text">当前未绑定任何设备</view>
+        <button class="btn-primary" bindtap="goBindDevice">立即绑定设备</button>
+      </view>
+    </block>
+
+    <!-- 社区端：多设备列表 + 统计条 -->
+    <block wx:elif="{{role === 'community'}}">
+
+      <!-- 统计条 -->
+      <view class="stats-bar">
+        <view class="stat-item">
+          <view class="stat-num">{{deviceList.length}}</view>
+          <view class="stat-label">设备总数</view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <view class="stat-num online-num">{{onlineCount}}</view>
+          <view class="stat-label">在线</view>
+        </view>
+        <view class="stat-divider"></view>
+        <view class="stat-item">
+          <view class="stat-num offline-num">{{deviceList.length - onlineCount}}</view>
+          <view class="stat-label">离线</view>
+        </view>
+      </view>
+
+      <!-- 设备卡片网格 -->
+      <view class="section-header">
+        <view class="section-title">设备列表</view>
+        <view class="section-action" bindtap="goBindDevice">+ 添加设备</view>
+      </view>
+
+      <view class="device-grid">
+        <view
+          class="device-card {{item.online ? 'online' : 'offline'}}"
+          wx:for="{{deviceList}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="goDeviceAlarms"
+        >
+          <!-- 头部：老人名 + 在线状态 -->
+          <view class="device-top">
+            <view class="elder-name">{{item.elderName}}</view>
+            <view class="status-wrap">
+              <view class="online-dot {{item.onlineDotClass}}"></view>
+              <view class="status-text">{{item.onlineStatusText}}</view>
+            </view>
+          </view>
+
+          <!-- 设备信息 -->
+          <view class="device-info">
+            <view class="device-name">{{item.name}}</view>
+            <view class="device-loc">📍 {{item.location}}</view>
+          </view>
+
+          <!-- 底部：告警红点 + 紧急联系人按钮 -->
+          <view class="device-bottom">
+            <block wx:if="{{item.unhandledAlarmCount > 0}}">
+              <view class="alarm-badge">
+                <text class="badge-num">{{item.unhandledAlarmCount}}</text>
+                <text class="badge-text">待处理告警</text>
+              </view>
+            </block>
+            <block wx:else>
+              <view class="safe-tag">✓ 暂无待处理</view>
+            </block>
+
+            <!-- 紧急联系人按钮（catchtap 防冒泡） -->
+            <view
+              class="mini-contact-btn"
+              catchtap="goContacts"
+              data-device-id="{{item.id}}"
+              data-elder-name="{{item.elderName}}"
+            >📞 紧急联系人</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 子女端：单设备大卡片 + 告警记录入口 -->
+    <block wx:else>
+      <view class="section-header">
+        <view class="section-title">家中设备</view>
+      </view>
+
+      <view class="device-single {{singleDevice.online ? 'online' : 'offline'}}">
+        <!-- 状态横幅 -->
+        <view class="single-banner {{singleDevice.online ? 'banner-online' : 'banner-offline'}}">
+          <view class="banner-dot"></view>
+          <view class="banner-text">{{singleDevice.onlineStatusText}}</view>
+        </view>
+
+        <view class="single-body">
+          <view class="elder-big-name">{{singleDevice.elderName}}</view>
+          <view class="device-name-sub">{{singleDevice.name}}</view>
+          <view class="device-loc-sub">📍 {{singleDevice.location}}</view>
+
+          <!-- 未处理告警提示 -->
+          <view wx:if="{{singleDevice.unhandledAlarmCount > 0}}" class="alarm-banner" catchtap="goAlarmList">
+            <view class="alarm-banner-icon">⚠️</view>
+            <view class="alarm-banner-text">有 {{singleDevice.unhandledAlarmCount}} 条待处理告警，点击查看</view>
+            <view class="alarm-banner-arrow">›</view>
+          </view>
+        </view>
+
+        <!-- 底部告警记录按钮 -->
+        <view class="remote-actions">
+          <view class="remote-btn" bindtap="goAlarmList">
+            <view class="remote-icon">⚠️</view>
+            <view class="remote-label">告警记录</view>
+            <view wx:if="{{singleDevice.unhandledAlarmCount > 0}}" class="func-badge">{{singleDevice.unhandledAlarmCount}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+  </block>
+
+  <!-- ============ 快捷功能区 ============ -->
+  <view class="card func-card">
+    <view class="section-title">快捷功能</view>
+    <view class="func-row">
+      <view class="func-item" bindtap="goAlarmList">
+        <view class="func-icon alarm">⚠️</view>
+        <view class="func-label">告警中心</view>
+        <view wx:if="{{unhandledTotal > 0}}" class="func-badge">{{unhandledTotal}}</view>
+      </view>
+
+      <!-- 社区端：全局紧急联系人入口 + 单设备卡片上也有 -->
+      <view wx:if="{{role === 'community'}}" class="func-item" bindtap="goContacts">
+        <view class="func-icon contacts">📞</view>
+        <view class="func-label">紧急联系人</view>
+      </view>
+      <!-- 子女端：自家老人的紧急联系人 -->
+      <view wx:else class="func-item" bindtap="goContacts" data-device-id="{{singleDevice.id}}" data-elder-name="{{singleDevice.elderName}}">
+        <view class="func-icon contacts">📞</view>
+        <view class="func-label">紧急联系人</view>
+      </view>
+
+      <view class="func-item" bindtap="goRemind">
+        <view class="func-icon remind">⏰</view>
+        <view class="func-label">提醒下发</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <button class="btn-link" bindtap="onLogout">退出登录</button>
+
+</view>

@@ -1,0 +1,123 @@
+<!-- pages/alarmDetail/alarmDetail.wxml -->
+<view class="page">
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 主内容 -->
+  <block wx:else>
+
+    <!-- ========== 顶部告警横幅 ========== -->
+    <view class="banner {{bannerClass}}">
+      <view class="banner-title-row">
+        <view class="banner-type">{{type}}</view>
+        <view class="banner-level">{{levelText}}</view>
+      </view>
+      <view class="banner-time">🕐 {{time}}</view>
+      <view wx:if="{{handled}}" class="banner-handled-tag">✓ 已处理</view>
+    </view>
+
+    <!-- ========== 基础信息卡 ========== -->
+    <view class="card">
+      <view class="card-title">事件信息</view>
+
+      <view class="info-row" bindtap="openLocation">
+        <view class="info-label">📍 事发位置</view>
+        <view class="info-value location-link">{{location}}</view>
+      </view>
+
+      <view class="info-row">
+        <view class="info-label">📊 险情等级</view>
+        <view class="info-value level-badge {{levelClass}}">{{levelText}}</view>
+      </view>
+
+      <view class="info-row">
+        <view class="info-label">📝 检测描述</view>
+      </view>
+      <view class="desc-box">{{desc}}</view>
+
+    </view>
+
+    <!-- ========== 应急联动进度卡 ========== -->
+    <view class="card">
+      <view class="card-title">应急联动进度</view>
+      <view class="linkage-list">
+        <view
+          class="linkage-item {{item.done ? 'done' : 'pending'}}"
+          wx:for="{{linkageSteps}}"
+          wx:key="label"
+        >
+          <view class="linkage-icon">{{item.icon}}</view>
+          <view class="linkage-label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ========== 应急处理建议卡 ========== -->
+    <view class="card suggestion-card">
+      <view class="card-title">应急处理建议</view>
+      <view class="suggestion-text">{{suggestion}}</view>
+    </view>
+
+    <!-- ========== 紧急联系人卡 ========== -->
+    <view class="card contacts-card">
+      <view class="card-title">紧急联系</view>
+
+      <!-- 未配置联系人时的引导条 -->
+      <view wx:if="{{!contactsConfigured}}" class="contacts-empty-tip">
+        <view class="empty-tip-icon">📞</view>
+        <view class="empty-tip-text">尚未配置社区/子女联系电话，建议优先配置</view>
+        <view class="empty-tip-btn" catchtap="goContacts">去配置 ›</view>
+      </view>
+
+      <view class="contact-list">
+        <view class="contact-item" bindtap="callCommunity">
+          <view class="contact-icon icon-community">🏘️</view>
+          <view class="contact-info">
+            <view class="contact-name">{{contacts.communityName || '社区工作人员'}}</view>
+            <view class="contact-phone">{{contacts.communityPhone || '未设置'}}</view>
+          </view>
+          <view class="contact-arrow">›</view>
+        </view>
+
+        <view class="contact-item" bindtap="callFamily">
+          <view class="contact-icon icon-family">👨‍👩‍👧</view>
+          <view class="contact-info">
+            <view class="contact-name">{{contacts.familyName || '老人子女'}}</view>
+            <view class="contact-phone">{{contacts.familyPhone || '未设置'}}</view>
+          </view>
+          <view class="contact-arrow">›</view>
+        </view>
+
+        <view class="contact-item" bindtap="callEmergency">
+          <view class="contact-icon icon-emergency">🚑</view>
+          <view class="contact-info">
+            <view class="contact-name">紧急救援</view>
+            <view class="contact-phone">{{contacts.emergencyPhone || '120'}}</view>
+          </view>
+          <view class="contact-arrow">›</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ========== 底部操作栏 ========== -->
+    <view class="footer-bar">
+      <button
+        class="btn-secondary"
+        bindtap="callEmergency"
+      >🚑 立即拨打 {{contacts.emergencyPhone || '紧急电话'}}</button>
+      <button
+        wx:if="{{!handled || (!deviceAcknowledged && !deviceCancelled)}}"
+        class="btn-primary"
+        bindtap="markSafe"
+        loading="{{processing}}"
+        disabled="{{processing}}"
+      >{{handled ? '停止设备提醒' : '确认已安全'}}</button>
+      <view wx:else class="handled-footer">本次告警已处理 ✓</view>
+    </view>
+
+  </block>
+
+</view>

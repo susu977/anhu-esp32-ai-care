@@ -1,0 +1,116 @@
+/* pages/alarmList/alarmList.wxss */
+.container {
+  padding: 20rpx 20rpx 60rpx;
+}
+
+.empty {
+  padding-top: 200rpx;
+  text-align: center;
+}
+
+.empty-emoji {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #999;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.alarm-item {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.06);
+  border-left: 8rpx solid #FAAD14;
+}
+
+/* 险情等级对应的左侧色条 */
+.alarm-item.level-high  { border-left-color: #FF4D4F; }   /* 高 - 红 */
+.alarm-item.level-mid   { border-left-color: #FAAD14; }   /* 中 - 橙黄 */
+.alarm-item.level-low   { border-left-color: #52C41A; }   /* 低 - 绿 */
+
+.alarm-item.handled {
+  opacity: 0.7;
+}
+
+.alarm-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.alarm-type-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.alarm-type {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.level-tag {
+  font-size: 22rpx;
+  padding: 2rpx 14rpx;
+  border-radius: 16rpx;
+  color: #fff;
+}
+.level-tag-high { background-color: #FF4D4F; }
+.level-tag-mid  { background-color: #FAAD14; }
+.level-tag-low  { background-color: #52C41A; }
+
+.alarm-status {
+  font-size: 26rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.status-pending {
+  color: #fff;
+  background-color: #FAAD14;
+}
+
+.status-done {
+  color: #fff;
+  background-color: #52C41A;
+}
+
+.alarm-time {
+  font-size: 28rpx;
+  color: #888;
+  margin-bottom: 16rpx;
+}
+
+.alarm-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-hint {
+  font-size: 26rpx;
+  color: #4A90E2;
+}
+
+.alarm-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-confirm {
+  background-color: #4A90E2 !important;
+  color: #fff !important;
+  font-size: 26rpx;
+  border-radius: 30rpx;
+}

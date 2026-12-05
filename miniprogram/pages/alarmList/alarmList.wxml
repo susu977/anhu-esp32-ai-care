@@ -1,0 +1,38 @@
+<view class="container">
+
+  <!-- 空态 -->
+  <view wx:if="{{!loading && list.length === 0}}" class="empty">
+    <view class="empty-emoji">✅</view>
+    <view class="empty-text">暂无告警记录</view>
+  </view>
+
+  <!-- 告警列表 -->
+  <view wx:else class="list">
+    <view
+      class="alarm-item {{item.handled ? 'handled' : ''}} level-{{item.level}}"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goDetail"
+    >
+      <view class="alarm-top">
+        <view class="alarm-type-row">
+          <view class="alarm-type">{{item.type}}</view>
+          <view class="level-tag level-tag-{{item.level}}">{{item.levelText}}</view>
+        </view>
+        <view class="alarm-status {{item.handled ? 'status-done' : 'status-pending'}}">
+          {{item.handled ? '已处理' : '待确认'}}
+        </view>
+      </view>
+      <view class="alarm-time">🕐 {{item.time}}</view>
+
+      <view class="alarm-bottom">
+        <text class="detail-hint">点击查看详情 ›</text>
+        <view wx:if="{{!item.handled}}" class="alarm-actions" catchtap="onMarkRead" data-id="{{item.id}}" data-index="{{index}}">
+          <button class="btn-confirm" size="mini">标记已确认</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

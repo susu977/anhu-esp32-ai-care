@@ -1,0 +1,195 @@
+/* pages/remind/remind.wxss */
+.container {
+  padding: 20rpx 20rpx 160rpx;
+}
+
+.empty {
+  padding-top: 200rpx;
+  text-align: center;
+}
+
+.empty-emoji {
+  font-size: 100rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.empty-tip {
+  font-size: 26rpx;
+  color: #aaa;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.remind-item {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.06);
+  border-left: 8rpx solid #4A90E2;
+}
+
+.remind-time {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #4A90E2;
+  width: 160rpx;
+  text-align: center;
+  margin-right: 20rpx;
+}
+
+.remind-content {
+  flex: 1;
+  font-size: 32rpx;
+  color: #333;
+}
+
+.remind-status {
+  font-size: 22rpx;
+  color: #52C41A;
+  background-color: #F6FFED;
+  padding: 4rpx 14rpx;
+  border-radius: 16rpx;
+  margin-right: 16rpx;
+}
+
+.remind-delete {
+  font-size: 26rpx;
+  color: #FF4D4F;
+  padding: 8rpx 20rpx;
+  border: 2rpx solid #FF4D4F;
+  border-radius: 20rpx;
+  margin-left: 16rpx;
+}
+
+.add-btn {
+  position: fixed;
+  bottom: 40rpx;
+  left: 10%;
+  width: 80%;
+}
+
+/* 弹层表单 */
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.mask-background {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.form-card {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 620rpx;
+  max-height: 85vh;
+  overflow-y: auto;
+  background-color: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx 30rpx;
+}
+
+.form-title {
+  font-size: 38rpx;
+  font-weight: bold;
+  text-align: center;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.form-subtitle {
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.form-row {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #888;
+  margin-bottom: 12rpx;
+}
+
+.form-picker {
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0 24rpx;
+  background-color: #F8FAFD;
+  border: 2rpx solid #E0E4EB;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  color: #333;
+}
+
+.form-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  height: 80rpx;
+  padding: 0 24rpx;
+  background-color: #F8FAFD;
+  border: 2rpx solid #E0E4EB;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  color: #333;
+}
+
+.form-hint {
+  font-size: 24rpx;
+  color: #888;
+  margin-top: 8rpx;
+}
+
+.form-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.btn-cancel,
+.btn-submit {
+  flex: 1;
+  font-size: 30rpx;
+  padding: 18rpx 0;
+  border-radius: 12rpx;
+}
+
+.btn-cancel {
+  background-color: #F0F0F0;
+  color: #666;
+}
+
+.btn-submit {
+  background-color: #4A90E2;
+  color: #fff;
+}

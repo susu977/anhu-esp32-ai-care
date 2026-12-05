@@ -1,0 +1,10 @@
+#pragma once
+#include_next <algorithm>
+// MinGW 6 predates the C++17 std::clamp implementation.
+#if defined(__MINGW32__) && __GNUC__ < 7
+namespace std {
+template<class T> const T& clamp(const T& value, const T& low, const T& high) {
+    return value < low ? low : high < value ? high : value;
+}
+}
+#endif

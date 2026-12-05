@@ -1,0 +1,66 @@
+<view class="container">
+
+  <!-- 空态 -->
+  <view wx:if="{{!loading && list.length === 0}}" class="empty">
+    <view class="empty-emoji">⏰</view>
+    <view class="empty-text">还没有下发任何提醒</view>
+    <view class="empty-tip">点击下方按钮为老人设备下发吃药、起床等提醒</view>
+  </view>
+
+  <!-- 提醒列表 -->
+  <view wx:else class="list">
+    <view
+      class="remind-item"
+      wx:for="{{list}}"
+      wx:key="id"
+    >
+      <view class="remind-time">{{item.time}}</view>
+      <view class="remind-content">{{item.content}}</view>
+      <view class="remind-status">设备记录 · {{item.repeatDaily ? '每天' : '单次'}}</view>
+      <view class="remind-delete" data-id="{{item.id}}" data-index="{{index}}" bindtap="onDelete">删除</view>
+    </view>
+  </view>
+
+  <!-- 新增按钮 -->
+  <button class="btn-primary add-btn" bindtap="openForm">＋ 下发新提醒</button>
+
+  <!-- 新增表单弹层 -->
+  <view wx:if="{{showForm}}" class="mask">
+    <view class="mask-background" bindtap="closeForm"></view>
+    <view class="form-card" catchtap="onFormTap">
+      <view class="form-title">下发提醒到老人设备</view>
+      <view class="form-subtitle">按北京时间每天提醒；收到终端确认后显示保存成功</view>
+
+      <view class="form-row">
+        <text class="form-label">提醒时间</text>
+        <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+          <view class="form-picker">{{time}} ›</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <text class="form-label">提醒内容</text>
+        <input
+          class="form-input"
+          type="text"
+          placeholder="例如：吃降压药、起床散步"
+          placeholder-style="color:#bbb"
+          value="{{content}}"
+          bindinput="onContentInput"
+          bindblur="onContentBlur"
+          adjust-position="{{true}}"
+          cursor-spacing="24"
+          confirm-type="done"
+          maxlength="31"
+        />
+        <view class="form-hint">最多31字节，约10个汉字</view>
+      </view>
+
+      <view class="form-actions">
+        <button class="btn-cancel" bindtap="closeForm">取消</button>
+        <button class="btn-submit" bindtap="onSubmit" loading="{{saving}}" disabled="{{saving}}">保存</button>
+      </view>
+    </view>
+  </view>
+
+</view>

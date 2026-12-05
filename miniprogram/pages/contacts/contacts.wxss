@@ -1,0 +1,310 @@
+/* pages/contacts/contacts.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #F5F7FA;
+  padding: 20rpx 20rpx 80rpx;
+}
+
+.loading {
+  padding-top: 200rpx;
+  text-align: center;
+  color: #999;
+  font-size: 30rpx;
+}
+
+/* scope 提示条 */
+.scope-bar {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: linear-gradient(135deg, #FFF7E6, #FFECB3);
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #FFD591;
+}
+
+.scope-icon {
+  font-size: 36rpx;
+  flex-shrink: 0;
+}
+
+.scope-text {
+  flex: 1;
+  font-size: 26rpx;
+  color: #AD6800;
+  line-height: 1.5;
+}
+
+.scope-name {
+  font-weight: bold;
+  font-size: 28rpx;
+}
+
+.scope-tag {
+  font-size: 22rpx;
+  color: #AD6800;
+  background-color: #fff;
+  padding: 4rpx 12rpx;
+  border-radius: 14rpx;
+  border: 1rpx solid #FFD591;
+  flex-shrink: 0;
+}
+
+/* ===== 顶部说明卡 ===== */
+.tip-card {
+  background: linear-gradient(135deg, #4A90E2, #2F7ED8);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  color: #fff;
+  margin-bottom: 24rpx;
+}
+
+.tip-icon {
+  font-size: 40rpx;
+  flex-shrink: 0;
+}
+
+.tip-text {
+  font-size: 28rpx;
+  line-height: 1.6;
+}
+
+/* ===== 联系人列表 ===== */
+.list {
+  background-color: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-icon-wrap {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background-color: #F0F5FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.contact-icon {
+  font-size: 44rpx;
+}
+
+.contact-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 8rpx;
+}
+
+.contact-name {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.system-tag {
+  font-size: 22rpx;
+  color: #4A90E2;
+  background-color: #E6F0FF;
+  padding: 2rpx 12rpx;
+  border-radius: 14rpx;
+}
+
+.contact-phone-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.contact-phone {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.contact-empty {
+  font-size: 28rpx;
+  color: #BBB;
+}
+
+.required-dot {
+  font-size: 22rpx;
+  color: #FF4D4F;
+}
+
+.contact-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex-shrink: 0;
+}
+
+.call-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background-color: #52C41A;
+  color: #fff;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow {
+  font-size: 44rpx;
+  color: #CCC;
+}
+
+/* ===== 底部安全说明 ===== */
+.security-note {
+  margin-top: 32rpx;
+  padding: 24rpx;
+  background-color: #FAFAFA;
+  border-radius: 16rpx;
+  border: 1rpx dashed #E0E0E0;
+}
+
+.note-title {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+.note-text {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.6;
+}
+
+/* ===== 弹窗遮罩 ===== */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.modal-sheet {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: 0;
+  background-color: #fff;
+  border-top-left-radius: 24rpx;
+  border-top-right-radius: 24rpx;
+  z-index: 1000;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 30rpx 20rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 36rpx;
+  color: #999;
+  padding: 10rpx 20rpx;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+}
+
+.req-mark {
+  color: #FF4D4F;
+  margin-left: 4rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 88rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  border-color: #4A90E2;
+}
+
+.form-tip {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 30rpx 10rpx;
+}
+
+.btn-cancel {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  background-color: #F5F5F5 !important;
+  color: #666 !important;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+  padding: 0;
+  margin: 0;
+}
+
+.btn-save {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  background-color: #4A90E2 !important;
+  color: #fff !important;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+  padding: 0;
+  margin: 0;
+}

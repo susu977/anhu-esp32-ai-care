@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/bindDevice/bindDevice",
+    "pages/index/index",
+    "pages/alarmList/alarmList",
+    "pages/alarmDetail/alarmDetail",
+    "pages/contacts/contacts",
+    "pages/remind/remind"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "小智AI养老监护",
+    "navigationBarTextStyle": "white"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

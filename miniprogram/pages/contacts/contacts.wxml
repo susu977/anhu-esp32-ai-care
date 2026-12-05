@@ -1,0 +1,111 @@
+<!-- pages/contacts/contacts.wxml -->
+<view class="container">
+
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <block wx:else>
+
+    <!-- scope 提示条：社区端为某位老人配置时显示 -->
+    <view wx:if="{{elderName}}" class="scope-bar">
+      <view class="scope-icon">👴</view>
+      <view class="scope-text">当前正在为 <text class="scope-name">{{elderName}}</text> 配置专属紧急联系人</view>
+      <view class="scope-tag">按老人独立配置</view>
+    </view>
+
+    <!-- 顶部说明卡 -->
+    <view class="tip-card">
+      <view class="tip-icon">📞</view>
+      <view class="tip-text">请配置紧急联系人，系统在检测到危险时将第一时间联系他们</view>
+    </view>
+
+    <!-- 联系人列表 -->
+    <view class="list">
+      <view
+        class="contact-item"
+        wx:for="{{contacts}}"
+        wx:key="key"
+        data-index="{{index}}"
+        bindtap="onTapContact"
+      >
+        <view class="contact-icon-wrap">
+          <view class="contact-icon">{{item.icon}}</view>
+        </view>
+
+        <view class="contact-body">
+          <view class="contact-name-row">
+            <text class="contact-name">{{item.name}}</text>
+            <text wx:if="{{item.systemDefault}}" class="system-tag">系统默认</text>
+          </view>
+          <view class="contact-phone-row">
+            <text wx:if="{{item.phone}}" class="contact-phone">{{item.phone}}</text>
+            <text wx:else class="contact-empty">未设置电话</text>
+            <text wx:if="{{item.required && !item.phone}}" class="required-dot">*必填</text>
+          </view>
+        </view>
+
+        <view class="contact-right">
+          <view
+            wx:if="{{item.phone}}"
+            class="call-btn"
+            catchtap="onTestCall"
+            data-index="{{index}}"
+          >📞</view>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部安全提示 -->
+    <view class="security-note">
+      <view class="note-title">🔒 数据安全说明</view>
+      <view class="note-text">紧急联系人信息仅保存在您的设备本地及社区安全后台，不会对外泄露。</view>
+    </view>
+
+  </block>
+
+  <!-- ========== 编辑弹窗 ========== -->
+  <view wx:if="{{showModal}}" class="modal-mask" bindtap="closeModal"></view>
+  <view wx:if="{{showModal}}" class="modal-sheet">
+    <view class="modal-header">
+      <view class="modal-title">
+        编辑{{currentEdit.label}}
+      </view>
+      <view class="modal-close" bindtap="closeModal">✕</view>
+    </view>
+
+    <view class="modal-body">
+      <!-- 姓名 -->
+      <view class="form-item">
+        <view class="form-label">姓名 / 备注</view>
+        <input
+          class="form-input"
+          placeholder="如：王阿姨（社区李主任）"
+          value="{{formName}}"
+          bindinput="onNameInput"
+          maxlength="20"
+        />
+      </view>
+
+      <!-- 电话 -->
+      <view class="form-item">
+        <view class="form-label">联系电话 <text wx:if="{{currentEdit.required}}" class="req-mark">*</text></view>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="请输入11位手机号码或固话"
+          value="{{formPhone}}"
+          bindinput="onPhoneInput"
+          maxlength="20"
+        />
+        <view wx:if="{{currentEdit.systemDefault}}" class="form-tip">紧急救援电话通常为 120，可按需修改</view>
+      </view>
+    </view>
+
+    <view class="modal-footer">
+      <button class="btn-cancel" bindtap="closeModal">取消</button>
+      <button class="btn-save" bindtap="onSubmit">保存</button>
+    </view>
+  </view>
+
+</view>

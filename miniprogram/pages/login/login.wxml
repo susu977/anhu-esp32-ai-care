@@ -1,0 +1,37 @@
+<!-- pages/login/login.wxml -->
+<view class="container">
+
+  <!-- Logo 区 -->
+  <view class="logo">小智AI</view>
+  <view class="subtitle">养老监护小程序</view>
+
+  <!-- 角色选择 -->
+  <view class="role-wrap">
+    <view class="role-title">请选择您的身份</view>
+
+    <view class="role-card {{selectedRole === 'community' ? 'active' : ''}}" data-role="community" bindtap="selectRole">
+      <view class="role-icon">🏘️</view>
+      <view class="role-name">社区工作人员</view>
+      <view class="role-desc">管理辖区内所有老人设备</view>
+    </view>
+
+    <view class="role-card {{selectedRole === 'family' ? 'active' : ''}}" data-role="family" bindtap="selectRole">
+      <view class="role-icon">👨‍👩‍👧</view>
+      <view class="role-name">老人子女/家属</view>
+      <view class="role-desc">关注家中老人的安全状态</view>
+    </view>
+  </view>
+
+  <!-- 协议 -->
+  <view class="protocol" bindtap="toggleAgree">
+    <view class="checkbox {{agreeProtocol ? 'checked' : ''}}">{{agreeProtocol ? '✓' : ''}}</view>
+    <text class="protocol-text">已阅读并同意 <text class="link">《用户协议》</text> 和 <text class="link">《隐私政策》</text></text>
+  </view>
+
+  <!-- 登录按钮 -->
+  <button class="btn-primary {{!selectedRole || !agreeProtocol ? 'btn-disabled' : ''}}" bindtap="onWxLogin">
+    微信一键登录
+  </button>
+
+  <view class="tip-text">本小程序为演示版，点击选择身份后登录即可体验</view>
+</view>

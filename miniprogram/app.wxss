@@ -1,0 +1,50 @@
+/* 全局样式：简洁、大字号、适合养老项目 */
+page {
+  background-color: #F5F7FA;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* 通用大按钮样式 */
+.btn-primary {
+  background-color: #4A90E2;
+  color: #fff;
+  font-size: 36rpx;
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  width: 80%;
+  margin: 40rpx auto;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(74, 144, 226, 0.3);
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  background-color: #fff;
+  color: #4A90E2;
+  font-size: 34rpx;
+  padding: 20rpx 0;
+  border-radius: 16rpx;
+  border: 2rpx solid #4A90E2;
+  width: 80%;
+  margin: 20rpx auto;
+  text-align: center;
+}
+
+.btn-secondary:active {
+  background-color: #EBF2FB;
+}
+
+/* 卡片容器 */
+.card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx 30rpx;
+  margin: 30rpx 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.06);
+}

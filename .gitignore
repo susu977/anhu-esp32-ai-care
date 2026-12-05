@@ -1,0 +1,41 @@
+# Generated output and downloaded dependencies
+**/build/
+**/build-*/
+**/build_*/
+**/managed_components/
+**/node_modules/
+**/miniprogram_npm/
+**/releases/
+**/dist/
+**/__pycache__/
+**/.cache/
+**/.DS_Store
+**/*.pyc
+**/*.log
+**/*.bin
+**/*.elf
+**/*.map
+**/*.exe
+**/*.obj
+**/*.zip
+
+# Machine-specific settings and credentials
+**/.vscode/
+**/.agents/
+**/.codex/
+**/.aws/
+**/.env
+**/.env.*
+!**/.env.example
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/sdkconfig.before-*
+firmware/dependencies.before-*.lock
+miniprogram/utils/iot-config.js
+miniprogram/project.config.json
+miniprogram/project.private.config.json
+
+# Development keys
+*.key
+*.p12
+*.pfx
